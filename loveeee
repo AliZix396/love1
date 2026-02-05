@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برای آرزو 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(
+    -45deg,
+    #12001e,
+    #2b1055,
+    #6a0572,
+    #ff4d6d
+  );
+  background-size: 500% 500%;
+  animation: bgMove 20s ease infinite;
+}
+
+/* 🌸 لایه قلب‌های کیوت بک‌گراند */
+#bgHearts {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none; /* ✅ مهم */
+}
+
+/* هر قلب */
+.bg-heart {
+  position: absolute;
+  font-size: 24px;
+  opacity: 0.6;
+  animation: floatHeart linear infinite;
+}
+
+/* موج نور احساسی */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,80,140,0.25), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(120,80,255,0.25), transparent 45%);
+  animation: emotionWave 8s ease-in-out infinite alternate;
+  z-index: 0;
+  filter: blur(50px);
+  pointer-events: none; /* ✅ مهم */
+}
+
+body * {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  margin-top: 60px;
+  font-size: 34px;
+  direction: rtl;
+  text-shadow: 0 0 25px rgba(0,0,0,0.8);
+}
+
+#container {
+  margin-top: 40px;
+  position: relative; /* ✅ */
+  z-index: 5;         /* ✅ */
+}
+
+button {
+  font-size: 22px;
+  padding: 16px 36px;
+  margin: 20px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: linear-gradient(45deg, #ff4d6d, #ff85a1);
+  color: white;
+  box-shadow: 0 0 25px rgba(255,77,109,0.9);
+  animation: bounce 2s infinite;
+}
+
+#noBtn {
+  background: white;
+  color: #ff4d6d;
+  animation: shake 0.6s infinite;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+/* popup */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  background: radial-gradient(circle, #ff85a1, #ff4d6d);
+  padding: 40px 60px;
+  border-radius: 30px;
+  font-size: 30px;
+  box-shadow: 0 0 40px rgba(255,255,255,0.9);
+  opacity: 0;
+  animation: popup 1.2s forwards;
+  z-index: 10;
+}
+
+/* فشفشه */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  animation: explode 1.2s ease-out forwards;
+}
+
+/* animations */
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes emotionWave {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.2) translateY(-40px); }
+}
+
+@keyframes floatHeart {
+  from {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+  20% { opacity: 0.6; }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes popup {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(720deg) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  h1 { font-size: 24px; padding: 0 14px; }
+  button {
+    width: 80%;
+    max-width: 280px;
+    font-size: 18px;
+    margin: 12px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💗 بک‌گراند قلب‌ها -->
+<div id="bgHearts"></div>
+
+<h1>💖🤗 ولنتاین من میشی آرزو جونم؟ 🤗💖</h1>
+
+<div id="container">
+  <button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+  <button id="noBtn" onclick="noClicked()">NO 💔</button>
+</div>
+
+<p id="message"></p>
+
+<script>
+/* 💗 ساخت قلب‌های بک‌گراند از شروع */
+const bg = document.getElementById("bgHearts");
+const heartEmojis = ["💗","💖","💕","💘","💞"];
+
+for (let i = 0; i < 25; i++) {
+  const h = document.createElement("div");
+  h.className = "bg-heart";
+  h.innerText = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (16 + Math.random()*20) + "px";
+  h.style.animationDuration = (12 + Math.random()*10) + "s";
+  h.style.animationDelay = (-Math.random()*20) + "s";
+  bg.appendChild(h);
+}
+
+let yesSize = 22;
+
+function noClicked() {
+  yesSize += 10;
+  document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+  document.getElementById("message").innerHTML =
+    "😂❤️ نه دیگه، این دکمه فقط دکوریه 😅💖";
+}
+
+function yesClicked() {
+  for (let i = 0; i < 140; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    const colors = ["#ff4d6d","#ff85a1","#ffd166","#fff","#ff006e"];
+    c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+    const a = Math.random()*Math.PI*2;
+    const d = Math.random()*600 + 150;
+    c.style.setProperty("--x", Math.cos(a)*d+"px");
+    c.style.setProperty("--y", Math.sin(a)*d+"px");
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1300);
+  }
+
+  const popup = document.createElement("div");
+  popup.className = "popup";
+  popup.innerHTML = "🎉💖 میدونستم درست انتخاب میکنی عشقم هاهاها 💖🎉";
+  document.body.appendChild(popup);
+}
+</script>
+
+</body>
+</html>
